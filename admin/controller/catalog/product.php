@@ -106,43 +106,7 @@ class ControllerCatalogProduct extends Controller {
 	
 				$this->session->data['success'] = $this->language->get('text_success');
 	
-				$url = '';
-	
-				if (isset($this->request->get['filter_name'])) {
-					$url .= '&filter_name=' . urlencode(html_entity_decode($this->request->get['filter_name'], ENT_QUOTES, 'UTF-8'));
-				}
-	
-				if (isset($this->request->get['filter_model'])) {
-					$url .= '&filter_model=' . urlencode(html_entity_decode($this->request->get['filter_model'], ENT_QUOTES, 'UTF-8'));
-				}
-	
-				if (isset($this->request->get['filter_price'])) {
-					$url .= '&filter_price=' . $this->request->get['filter_price'];
-				}
-	
-				if (isset($this->request->get['filter_quantity'])) {
-					$url .= '&filter_quantity=' . $this->request->get['filter_quantity'];
-				}
-	
-				if (isset($this->request->get['filter_category'])) {
-					$url .= '&filter_category=' . $this->request->get['filter_category'];
-				}
-	
-				if (isset($this->request->get['filter_status'])) {
-					$url .= '&filter_status=' . $this->request->get['filter_status'];
-				}
-	
-				if (isset($this->request->get['sort'])) {
-					$url .= '&sort=' . $this->request->get['sort'];
-				}
-	
-				if (isset($this->request->get['order'])) {
-					$url .= '&order=' . $this->request->get['order'];
-				}
-	
-				if (isset($this->request->get['page'])) {
-					$url .= '&page=' . $this->request->get['page'];
-				}
+				$url = $this->buildProductListRedirectUrl();
 				
 				if (isset($this->request->post['go_list_product']) && $this->request->post['go_list_product'] == "1") {
 					$this->response->redirect($this->url->link('catalog/product', 'token=' . $this->session->data['token'] . $url, true));
@@ -187,43 +151,7 @@ class ControllerCatalogProduct extends Controller {
 	
 				$this->session->data['success'] = $this->language->get('text_success');
 	
-				$url = '';
-	
-				if (isset($this->request->get['filter_name'])) {
-					$url .= '&filter_name=' . urlencode(html_entity_decode($this->request->get['filter_name'], ENT_QUOTES, 'UTF-8'));
-				}
-	
-				if (isset($this->request->get['filter_model'])) {
-					$url .= '&filter_model=' . urlencode(html_entity_decode($this->request->get['filter_model'], ENT_QUOTES, 'UTF-8'));
-				}
-	
-				if (isset($this->request->get['filter_price'])) {
-					$url .= '&filter_price=' . $this->request->get['filter_price'];
-				}
-	
-				if (isset($this->request->get['filter_quantity'])) {
-					$url .= '&filter_quantity=' . $this->request->get['filter_quantity'];
-				}
-	
-				if (isset($this->request->get['filter_category'])) {
-					$url .= '&filter_category=' . $this->request->get['filter_category'];
-				}
-	
-				if (isset($this->request->get['filter_status'])) {
-					$url .= '&filter_status=' . $this->request->get['filter_status'];
-				}
-	
-				if (isset($this->request->get['sort'])) {
-					$url .= '&sort=' . $this->request->get['sort'];
-				}
-	
-				if (isset($this->request->get['order'])) {
-					$url .= '&order=' . $this->request->get['order'];
-				}
-	
-				if (isset($this->request->get['page'])) {
-					$url .= '&page=' . $this->request->get['page'];
-				}
+				$url = $this->buildProductListRedirectUrl();
 				
 				if (isset($this->request->post['go_list_product']) && $this->request->post['go_list_product'] == "1") {
 					$this->response->redirect($this->url->link('catalog/product', 'token=' . $this->session->data['token'] . $url, true));
@@ -328,51 +256,7 @@ class ControllerCatalogProduct extends Controller {
 
 			$this->session->data['success'] = $this->language->get('text_success');
 
-			$url = '';
-
-			if (isset($this->request->get['filter_name'])) {
-				$url .= '&filter_name=' . urlencode(html_entity_decode($this->request->get['filter_name'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_model'])) {
-				$url .= '&filter_model=' . urlencode(html_entity_decode($this->request->get['filter_model'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_price'])) {
-				$url .= '&filter_price=' . $this->request->get['filter_price'];
-			}
-
-            if (isset($this->request->get['filter_manufacturer'])) {
-                $url .= '&filter_manufacturer=' . $this->request->get['filter_manufacturer'];
-            }
-
-			if (isset($this->request->get['filter_quantity'])) {
-				$url .= '&filter_quantity=' . $this->request->get['filter_quantity'];
-			}
-
-           if (isset($this->request->get['filter_category'])) {
-                $url .= '&filter_category=' . $this->request->get['filter_category'];
-           }
-
-			if (isset($this->request->get['filter_status'])) {
-				$url .= '&filter_status=' . $this->request->get['filter_status'];
-			}
-
-            if (isset($this->request->get['filter_length'])) {
-                $url .= '&filter_length=' . $this->request->get['filter_length'];
-            }
-
-			if (isset($this->request->get['sort'])) {
-				$url .= '&sort=' . $this->request->get['sort'];
-			}
-
-			if (isset($this->request->get['order'])) {
-				$url .= '&order=' . $this->request->get['order'];
-			}
-
-			if (isset($this->request->get['page'])) {
-				$url .= '&page=' . $this->request->get['page'];
-			}
+			$url = $this->buildProductListRedirectUrl();
 
 			if (isset($this->request->get['route'])) {
 				$get = explode("/", $this->request->get['route']);
@@ -426,43 +310,7 @@ class ControllerCatalogProduct extends Controller {
 
 			$this->session->data['success'] = $this->language->get('text_success');
 
-			$url = '';
-
-			if (isset($this->request->get['filter_name'])) {
-				$url .= '&filter_name=' . urlencode(html_entity_decode($this->request->get['filter_name'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_model'])) {
-				$url .= '&filter_model=' . urlencode(html_entity_decode($this->request->get['filter_model'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_price'])) {
-				$url .= '&filter_price=' . $this->request->get['filter_price'];
-			}
-
-			if (isset($this->request->get['filter_quantity'])) {
-				$url .= '&filter_quantity=' . $this->request->get['filter_quantity'];
-			}
-
-      if (isset($this->request->get['filter_category'])) {
-        $url .= '&filter_category=' . $this->request->get['filter_category'];
-      }
-
-			if (isset($this->request->get['filter_status'])) {
-				$url .= '&filter_status=' . $this->request->get['filter_status'];
-			}
-
-			if (isset($this->request->get['sort'])) {
-				$url .= '&sort=' . $this->request->get['sort'];
-			}
-
-			if (isset($this->request->get['order'])) {
-				$url .= '&order=' . $this->request->get['order'];
-			}
-
-			if (isset($this->request->get['page'])) {
-				$url .= '&page=' . $this->request->get['page'];
-			}
+			$url = $this->buildProductListRedirectUrl();
 
 			$this->response->redirect($this->url->link('catalog/product', 'token=' . $this->session->data['token'] . $url, true));
 		}
@@ -508,64 +356,26 @@ class ControllerCatalogProduct extends Controller {
 	}
 
 	protected function buildProductListRedirectUrl() {
-		$url = '';
+		$filter_keys = array('filter_name', 'filter_model', 'filter_sku', 'filter_upc', 'filter_ean', 'filter_jan', 'filter_isbn', 'filter_mpn', 'filter_location', 'filter_manufacturer', 'filter_length', 'filter_price', 'filter_quantity', 'filter_category', 'filter_status', 'filter_image', 'filter_sub_category', 'filter_special_price', 'filter_disk_r', 'filter_disk_j', 'filter_disk_holes', 'filter_disk_pcd', 'filter_disk_et', 'filter_disk_dia');
 
 		if ((int)$this->config->get('aqe_status') && (int)$this->config->get('aqe_catalog_products_status') && is_array($this->config->get('aqe_catalog_products'))) {
 			foreach ($this->config->get('aqe_catalog_products') as $column => $attr) {
-				if (isset($this->request->get['filter_' . $column]) && $this->request->get['filter_' . $column] !== '') {
-					$url .= '&filter_' . $column . '=' . urlencode(html_entity_decode($this->request->get['filter_' . $column], ENT_QUOTES, 'UTF-8'));
-				}
-			}
-
-			if (isset($this->request->get['filter_sub_category'])) {
-				$url .= '&filter_sub_category=' . urlencode(html_entity_decode($this->request->get['filter_sub_category'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_special_price'])) {
-				$url .= '&filter_special_price=' . urlencode(html_entity_decode($this->request->get['filter_special_price'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			foreach (array('filter_disk_r', 'filter_disk_j', 'filter_disk_holes', 'filter_disk_pcd', 'filter_disk_et', 'filter_disk_dia') as $disk_param) {
-				if (isset($this->request->get[$disk_param]) && $this->request->get[$disk_param] !== '') {
-					$url .= '&' . $disk_param . '=' . urlencode(html_entity_decode($this->request->get[$disk_param], ENT_QUOTES, 'UTF-8'));
-				}
-			}
-		} else {
-			if (isset($this->request->get['filter_name'])) {
-				$url .= '&filter_name=' . urlencode(html_entity_decode($this->request->get['filter_name'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_model'])) {
-				$url .= '&filter_model=' . urlencode(html_entity_decode($this->request->get['filter_model'], ENT_QUOTES, 'UTF-8'));
-			}
-
-			if (isset($this->request->get['filter_price'])) {
-				$url .= '&filter_price=' . $this->request->get['filter_price'];
-			}
-
-			if (isset($this->request->get['filter_quantity'])) {
-				$url .= '&filter_quantity=' . $this->request->get['filter_quantity'];
-			}
-
-			if (isset($this->request->get['filter_category'])) {
-				$url .= '&filter_category=' . $this->request->get['filter_category'];
-			}
-
-			if (isset($this->request->get['filter_status'])) {
-				$url .= '&filter_status=' . $this->request->get['filter_status'];
+				$filter_keys[] = 'filter_' . $column;
 			}
 		}
 
-		if (isset($this->request->get['sort'])) {
-			$url .= '&sort=' . $this->request->get['sort'];
+		$url = '';
+
+		foreach (array_unique($filter_keys) as $filter_key) {
+			if (isset($this->request->get[$filter_key]) && is_scalar($this->request->get[$filter_key]) && $this->request->get[$filter_key] !== '') {
+				$url .= '&' . $filter_key . '=' . urlencode(html_entity_decode($this->request->get[$filter_key], ENT_QUOTES, 'UTF-8'));
+			}
 		}
 
-		if (isset($this->request->get['order'])) {
-			$url .= '&order=' . $this->request->get['order'];
-		}
-
-		if (isset($this->request->get['page'])) {
-			$url .= '&page=' . $this->request->get['page'];
+		foreach (array('sort', 'order', 'page') as $param_key) {
+			if (isset($this->request->get[$param_key]) && is_scalar($this->request->get[$param_key]) && $this->request->get[$param_key] !== '') {
+				$url .= '&' . $param_key . '=' . urlencode(html_entity_decode($this->request->get[$param_key], ENT_QUOTES, 'UTF-8'));
+			}
 		}
 
 		return $url;
@@ -619,7 +429,7 @@ class ControllerCatalogProduct extends Controller {
 
             $product_id_new = $this->model_catalog_product->copyProduct($product_id, $model);
 
-			$this->response->redirect($this->url->link('catalog/product/edit', 'token=' . $this->session->data['token'] . '&product_id=' . $product_id_new, true));
+			$this->response->redirect($this->url->link('catalog/product/edit', 'token=' . $this->session->data['token'] . '&product_id=' . $product_id_new . $this->buildProductListRedirectUrl(), true));
 		}
 
         return false;
@@ -1136,55 +946,7 @@ class ControllerCatalogProduct extends Controller {
 			$data['error_keyword'] = '';
 		}
 
-		$url = '';
-
-		if (isset($this->request->get['filter_name'])) {
-			$url .= '&filter_name=' . urlencode(html_entity_decode($this->request->get['filter_name'], ENT_QUOTES, 'UTF-8'));
-		}
-
-		if (isset($this->request->get['filter_model'])) {
-			$url .= '&filter_model=' . urlencode(html_entity_decode($this->request->get['filter_model'], ENT_QUOTES, 'UTF-8'));
-		}
-
-		if (isset($this->request->get['filter_price'])) {
-			$url .= '&filter_price=' . $this->request->get['filter_price'];
-		}
-
-		if (isset($this->request->get['filter_quantity'])) {
-			$url .= '&filter_quantity=' . $this->request->get['filter_quantity'];
-		}
-
-        if (isset($this->request->get['filter_length'])) {
-            $url .= '&filter_length=' . $this->request->get['filter_length'];
-        }
-
-        if (isset($this->request->get['filter_manufacturer'])) {
-            $url .= '&filter_manufacturer=' . $this->request->get['filter_manufacturer'];
-        }
-
-        if (isset($this->request->get['filter_sub_category'])) {
-            $url .= '&filter_sub_category=' . $this->request->get['filter_sub_category'];
-        }
-
-		if (isset($this->request->get['filter_category'])) {
-			$url .= '&filter_category=' . $this->request->get['filter_category'];
-		}
-
-		if (isset($this->request->get['filter_status'])) {
-			$url .= '&filter_status=' . $this->request->get['filter_status'];
-		}
-
-		if (isset($this->request->get['sort'])) {
-			$url .= '&sort=' . $this->request->get['sort'];
-		}
-
-		if (isset($this->request->get['order'])) {
-			$url .= '&order=' . $this->request->get['order'];
-		}
-
-		if (isset($this->request->get['page'])) {
-			$url .= '&page=' . $this->request->get['page'];
-		}
+		$url = $this->buildProductListRedirectUrl();
 
 		$data['breadcrumbs'] = array();
 
